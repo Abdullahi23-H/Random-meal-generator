@@ -1,73 +1,77 @@
-# React + TypeScript + Vite
+# Random Meal Generator
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A small **React + TypeScript** app that fetches a random meal recipe (name, image, ingredients, instructions), lets you save favorites, and persists them in **localStorage**. Built to practice **Redux Toolkit**, **React Router**, and **Tailwind CSS**.
 
-Currently, two official plugins are available:
+![React](https://img.shields.io/badge/React-19-61dafb?logo=react&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-5.9-3178c6?logo=typescript&logoColor=white)
+![Vite](https://img.shields.io/badge/Vite-8-646cff?logo=vite&logoColor=white)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Features
 
-## React Compiler
+- **Surprise Me** — loads a random meal from [TheMealDB](https://www.themealdb.com/api.php)
+- Displays **meal name**, **image**, **ingredients**, and **cooking instructions**
+- **Save / remove favorites** with a count badge in the nav
+- **Favorites page** — list saved meals; **Clear all**; data survives refresh (browser **localStorage**)
+- **Loading** and **error** states for the API call
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Tech stack
 
-## Expanding the ESLint configuration
+| Area        | Choice                          |
+| ----------- | ------------------------------- |
+| UI          | React 19                        |
+| Language    | TypeScript                      |
+| Build       | Vite                            |
+| Styling     | Tailwind CSS v4 (`@tailwindcss/vite`) |
+| State       | Redux Toolkit + React Redux     |
+| Routing     | React Router                    |
+| HTTP        | `fetch` (TheMealDB)             |
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## Project structure
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```
+src/
+├── app/hooks.ts              # Typed useDispatch / useSelector
+├── components/meal/          # Presentational meal UI
+├── pages/                    # Home + Favorites (data + actions)
+├── services/mealApi.ts       # External API call
+├── store/                    # Redux store + slices
+├── types/meal.ts             # API + domain types
+└── utils/mealMapper.ts       # API → app model mapping
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## Getting started
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+### Prerequisites
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+- **Node.js** 20+ (recommended)
+
+### Install & run
+
+```bash
+npm install
+npm run dev
 ```
+
+Open the URL Vite prints (usually `http://localhost:5173`).
+
+### Scripts
+
+| Command       | Description        |
+| ------------- | ------------------ |
+| `npm run dev` | Dev server + HMR   |
+| `npm run build` | Typecheck + production build |
+| `npm run preview` | Preview production build locally |
+| `npm run lint` | ESLint             |
+
+## API
+
+- Random meal: `GET https://www.themealdb.com/api/json/v1/1/random.php`
+- Logic lives in `src/services/mealApi.ts` and is mapped in `src/utils/mealMapper.ts`.
+
+## Roadmap (Phase 2)
+
+Backend with **Express** (or similar), **Sequelize**, and a **local database** (e.g. SQLite/Postgres), then point the frontend at your own API instead of TheMealDB directly.
+
+## License
+
+MIT
